@@ -1,0 +1,4 @@
+# Link the C runtime statically: a clean Windows has no VCRUNTIME140.dll, and
+# users must not have to install anything else.
+[target.'cfg(target_env = "msvc")']
+rustflags = ["-C", "target-feature=+crt-static"]
